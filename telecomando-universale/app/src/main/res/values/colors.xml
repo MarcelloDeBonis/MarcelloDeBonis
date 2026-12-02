@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#101215</color>
+    <color name="surface">#1B1E23</color>
+    <color name="key">#2A2E35</color>
+    <color name="key_disabled">#16181C</color>
+    <color name="text">#F2F4F7</color>
+    <color name="text_secondary">#9AA3AF</color>
+    <color name="text_disabled">#4DF2F4F7</color>
+    <color name="accent">#2FB89A</color>
+    <color name="on_accent">#06231C</color>
+    <color name="power">#D9483F</color>
+    <color name="warn_bg">#4A2A12</color>
+    <color name="warn_text">#FFC78A</color>
+    <color name="ripple">#40FFFFFF</color>
+    <color name="launcher_bg">#16857A</color>
+</resources>

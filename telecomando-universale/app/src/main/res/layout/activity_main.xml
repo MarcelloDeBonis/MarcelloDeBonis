@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- Barra superiore: dispositivo corrente -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="4dp">
+
+        <View
+            android:id="@+id/led"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:alpha="0.15"
+            android:background="@drawable/led" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/deviceTitle"
+                style="@style/BarTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/app_name" />
+
+            <TextView
+                android:id="@+id/deviceSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnDevices"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/chip"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:stateListAnimator="@null"
+            android:text="@string/devices"
+            android:textAllCaps="false"
+            android:textColor="@color/accent"
+            android:textSize="14sp" />
+
+        <ImageButton
+            android:id="@+id/btnMenu"
+            style="@style/BarIcon"
+            android:contentDescription="@string/cd_more"
+            android:src="@drawable/ic_more" />
+    </LinearLayout>
+
+    <include layout="@layout/banner_no_ir" />
+
+    <ProgressBar
+        android:id="@+id/loading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="48dp" />
+
+    <!-- Nessun dispositivo configurato -->
+    <LinearLayout
+        android:id="@+id/emptyState"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:text="@string/empty_title"
+            android:textColor="@color/text"
+            android:textSize="22sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:text="@string/empty_text"
+            android:textColor="@color/text_secondary"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/btnEmptyScan"
+            style="@style/Wide.Accent"
+            android:layout_height="56dp"
+            android:text="@string/menu_scan" />
+
+        <Button
+            android:id="@+id/btnEmptyChoose"
+            style="@style/Wide"
+            android:layout_height="56dp"
+            android:text="@string/empty_choose" />
+    </LinearLayout>
+
+    <!-- Telecomando: ogni tasto ha come tag il nome canonico del comando -->
+    <ScrollView
+        android:id="@+id/remote"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <ImageButton
+                    style="@style/Key.Icon"
+                    android:background="@drawable/key_power"
+                    android:contentDescription="@string/cd_power"
+                    android:src="@drawable/ic_power"
+                    android:tag="POWER" />
+
+                <Button
+                    style="@style/Key"
+                    android:tag="INPUT"
+                    android:text="@string/key_input" />
+
+                <Button
+                    style="@style/Key"
+                    android:tag="MUTE"
+                    android:text="@string/key_mute" />
+            </LinearLayout>
+
+            <!-- Volume | frecce | canali -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/surface"
+                    android:orientation="vertical">
+
+                    <Button
+                        style="@style/Rocker"
+                        android:contentDescription="@string/cd_vol_up"
+                        android:tag="VOL_UP"
+                        android:text="+" />
+
+                    <TextView
+                        style="@style/RockerLabel"
+                        android:text="@string/label_vol" />
+
+                    <Button
+                        style="@style/Rocker"
+                        android:contentDescription="@string/cd_vol_down"
+                        android:tag="VOL_DOWN"
+                        android:text="−" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="3"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <Space style="@style/Key" />
+
+                        <ImageButton
+                            style="@style/Key.Icon"
+                            android:contentDescription="@string/cd_up"
+                            android:src="@drawable/ic_up"
+                            android:tag="UP" />
+
+                        <Space style="@style/Key" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <ImageButton
+                            style="@style/Key.Icon"
+                            android:contentDescription="@string/cd_left"
+                            android:src="@drawable/ic_left"
+                            android:tag="LEFT" />
+
+                        <Button
+                            style="@style/Key"
+                            android:tag="OK"
+                            android:text="@string/key_ok"
+                            android:textSize="17sp" />
+
+                        <ImageButton
+                            style="@style/Key.Icon"
+                            android:contentDescription="@string/cd_right"
+                            android:src="@drawable/ic_right"
+                            android:tag="RIGHT" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <Space style="@style/Key" />
+
+                        <ImageButton
+                            style="@style/Key.Icon"
+                            android:contentDescription="@string/cd_down"
+                            android:src="@drawable/ic_down"
+                            android:tag="DOWN" />
+
+                        <Space style="@style/Key" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_margin="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/surface"
+                    android:orientation="vertical">
+
+                    <Button
+                        style="@style/Rocker"
+                        android:contentDescription="@string/cd_ch_up"
+                        android:tag="CH_UP"
+                        android:text="+" />
+
+                    <TextView
+                        style="@style/RockerLabel"
+                        android:text="@string/label_ch" />
+
+                    <Button
+                        style="@style/Rocker"
+                        android:contentDescription="@string/cd_ch_down"
+                        android:tag="CH_DOWN"
+                        android:text="−" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <Button
+                    style="@style/Key"
+                    android:tag="BACK"
+                    android:text="@string/key_back" />
+
+                <Button
+                    style="@style/Key"
+                    android:tag="HOME"
+                    android:text="@string/key_home" />
+
+                <Button
+                    style="@style/Key"
+                    android:tag="MENU"
+                    android:text="@string/key_menu" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp">
+
+                <Button
+                    style="@style/Key"
+                    android:tag="EXIT"
+                    android:text="@string/key_exit" />
+
+                <Button
+                    style="@style/Key"
+                    android:tag="INFO"
+                    android:text="@string/key_info" />
+
+                <Button
+                    android:id="@+id/btnAllKeys"
+                    style="@style/Key"
+                    android:textColor="@color/accent"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <Button
+                    style="@style/Key.Digit"
+                    android:tag="D1"
+                    android:text="1" />
+
+                <Button
+                    style="@style/Key.Digit"
+                    android:tag="D2"
+                    android:text="2" />
+
+                <Button
+                    style="@style/Key.Digit"
+                    android:tag="D3"
+                    android:text="3" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <Button
+                    style="@style/Key.Digit"
+                    android:tag="D4"
+                    android:text="4" />
+
+                <Button
+                    style="@style/Key.Digit"
+                    android:tag="D5"
+                    android:text="5" />
+
+                <Button
+                    style="@style/Key.Digit"
+                    android:tag="D6"
+                    android:text="6" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <Button
+                    style="@style/Key.Digit"
+                    android:tag="D7"
+                    android:text="7" />
+
+                <Button
+                    style="@style/Key.Digit"
+                    android:tag="D8"
+                    android:text="8" />
+
+                <Button
+                    style="@style/Key.Digit"
+                    android:tag="D9"
+                    android:text="9" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <Space style="@style/Key" />
+
+                <Button
+                    style="@style/Key.Digit"
+                    android:tag="D0"
+                    android:text="0" />
+
+                <Space style="@style/Key" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

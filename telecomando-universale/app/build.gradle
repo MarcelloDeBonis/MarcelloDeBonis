@@ -1,0 +1,57 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.github.marcellodebonis.telecomando'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.marcellodebonis.telecomando'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        // Chiave condivisa nel repository (password pubblica): serve solo a far
+        // si' che ogni build possa aggiornare quella gia' installata sul telefono.
+        shared {
+            storeFile rootProject.file('keystore/telecomando.keystore')
+            storePassword 'android'
+            keyAlias 'telecomando'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.shared
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.shared
+        }
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            all {
+                // cartella in cui i test salvano le immagini delle schermate
+                systemProperty 'screenshots.dir', layout.buildDirectory.dir('screenshots').get().asFile.path
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}

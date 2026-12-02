@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Telecomando Universale</string>
+    <string name="loading">Caricamento dei codici…</string>
+    <string name="db_error">Impossibile caricare il database dei codici.</string>
+    <string name="no_device">Nessun dispositivo selezionato</string>
+    <string name="devices">Dispositivi</string>
+    <string name="all_keys">Tutti i tasti (%d)</string>
+    <string name="close">Chiudi</string>
+    <string name="cancel">Annulla</string>
+    <string name="remove">Rimuovi</string>
+
+    <string name="menu_scan">Ricerca automatica</string>
+    <string name="menu_choose">Scegli dispositivo</string>
+    <string name="menu_compatible">Profili compatibili</string>
+    <string name="menu_about">Informazioni</string>
+    <string name="profile_row">%1$s — %2$d tasti</string>
+    <string name="about_text">Telecomando universale a infrarossi.\n\nDatabase: %1$d telecomandi dal progetto Flipper-IRDB (licenza CC0).\n\nEmettitore a infrarossi: %2$s.</string>
+    <string name="ir_present">presente</string>
+    <string name="ir_absent">non trovato su questo telefono</string>
+    <string name="send_failed">Invio del segnale non riuscito.</string>
+    <string name="no_ir_short">Questo telefono non ha un emettitore a infrarossi.</string>
+    <string name="no_ir_banner">Questo telefono non ha un emettitore a infrarossi, quindi l\'app non può inviare i comandi. Serve un telefono con «IR blaster» (ad esempio molti Xiaomi, Redmi, POCO, Huawei e Honor).</string>
+
+    <string name="empty_title">Configura il telecomando</string>
+    <string name="empty_text">Se la marca non è in elenco (ad esempio Inno-Hit) usa la ricerca automatica: l\'app prova i codici uno alla volta finché il dispositivo reagisce.</string>
+    <string name="empty_choose">Scegli da elenco</string>
+
+    <string name="key_input">Sorgente</string>
+    <string name="key_mute">Muto</string>
+    <string name="key_back">Indietro</string>
+    <string name="key_home">Home</string>
+    <string name="key_menu">Menu</string>
+    <string name="key_exit">Esci</string>
+    <string name="key_info">Info</string>
+    <string name="key_ok">OK</string>
+    <string name="label_vol">VOL</string>
+    <string name="label_ch">CH</string>
+    <string name="cd_power">Accensione</string>
+    <string name="cd_up">Su</string>
+    <string name="cd_down">Giù</string>
+    <string name="cd_left">Sinistra</string>
+    <string name="cd_right">Destra</string>
+    <string name="cd_vol_up">Volume su</string>
+    <string name="cd_vol_down">Volume giù</string>
+    <string name="cd_ch_up">Canale successivo</string>
+    <string name="cd_ch_down">Canale precedente</string>
+    <string name="cd_more">Altre opzioni</string>
+    <string name="cd_back">Indietro</string>
+
+    <string name="search_hint">Cerca marca o modello</string>
+    <string name="picker_results">Risultati</string>
+    <string name="picker_brand_title">%1$s › %2$s</string>
+    <string name="no_results">Nessun dispositivo trovato</string>
+    <string name="not_found_scan">Non trovi il tuo modello?</string>
+    <string name="not_found_scan_sub">Prova la ricerca automatica</string>
+    <string name="scan_row_sub">Trova il codice giusto senza conoscere il modello</string>
+    <string name="my_devices">I miei dispositivi</string>
+    <string name="categories">Categorie</string>
+    <string name="remove_saved">Rimuovere «%s» dai tuoi dispositivi?</string>
+
+    <string name="scan_intro">L\'app invia un codice di accensione alla volta. Quando il dispositivo si spegne (o si accende), fermala: avrai trovato il telecomando giusto.</string>
+    <string name="scan_group_label">Tipo di dispositivo</string>
+    <string name="scan_counter">Codice %1$d di %2$d</string>
+    <string name="scan_hint_start">Accendi il dispositivo, punta il telefono verso di esso da 1–3 metri e premi «Avvia ricerca».</string>
+    <string name="scan_hint_running">Appena il dispositivo si spegne o si accende, premi «Ha reagito!».</string>
+    <string name="scan_hint_paused">In pausa sul codice %d. Premi «Invia di nuovo» per verificare: il dispositivo deve reagire ancora. Se non reagisce, prova «Precedente». Quando sei sicuro, premi «Usa questo codice».</string>
+    <string name="scan_hint_end">Elenco terminato. Se il dispositivo non ha mai reagito, prova «Tutti i dispositivi» oppure avvicinati e ripeti la ricerca.</string>
+    <string name="scan_start">Avvia ricerca</string>
+    <string name="scan_pause">Pausa</string>
+    <string name="scan_resume">Riprendi</string>
+    <string name="scan_prev">Precedente</string>
+    <string name="scan_next">Successivo</string>
+    <string name="scan_resend">Invia di nuovo</string>
+    <string name="scan_reacted">Ha reagito!</string>
+    <string name="scan_use">Usa questo codice</string>
+    <string name="choose_profile">Scegli un profilo</string>
+    <string name="profile_set">Telecomando impostato. Se alcuni tasti non funzionano, apri il menu e prova un altro tra i «Profili compatibili».</string>
+
+    <string-array name="scan_groups">
+        <item>TV e monitor</item>
+        <item>Proiettori</item>
+        <item>Decoder e streaming</item>
+        <item>Audio (soundbar, casse, amplificatori)</item>
+        <item>DVD e Blu-ray</item>
+        <item>Tutti i dispositivi</item>
+    </string-array>
+
+    <plurals name="brands">
+        <item quantity="one">%d marca</item>
+        <item quantity="other">%d marche</item>
+    </plurals>
+    <plurals name="models">
+        <item quantity="one">%d modello</item>
+        <item quantity="other">%d modelli</item>
+    </plurals>
+    <plurals name="keys">
+        <item quantity="one">%d tasto</item>
+        <item quantity="other">%d tasti</item>
+    </plurals>
+    <plurals name="scan_ready">
+        <item quantity="one">%d codice da provare</item>
+        <item quantity="other">%d codici da provare</item>
+    </plurals>
+    <plurals name="and_more">
+        <item quantity="one">e un\'altra</item>
+        <item quantity="other">e altre %d</item>
+    </plurals>
+</resources>
